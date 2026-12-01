@@ -227,6 +227,49 @@ async function probeFoldoutRemount(browser) {
   return { ok, openedBefore, ...after, errors: errors.slice(0, 2) };
 }
 
+// The corner tease folds paper OVER the page: its flap must paint above the
+// dog-ear button, or the button's dotted crease hint draws across the folded
+// paper. The reader's flap sits beside the sheet that holds the button; the
+// Fold-out mounts both in .foldout, where only z-index decides.
+async function probeTeasePaint(browser, fixture) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(String(e).slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${PORT}/tests/hostile/fixtures/${fixture}.html`, { waitUntil: "load" });
+  await page.waitForTimeout(1200);
+  // Watch from before the tap: the reader can tease the moment it opens
+  // under the pointer, the poster on the later hover.
+  await page.evaluate(() => {
+    const sr = document.querySelector("expandable-magazine-banner").shadowRoot;
+    const z = (el) => parseInt(getComputedStyle(el).zIndex, 10) || 0;
+    const tick = () => {
+      const flap = [...sr.querySelectorAll(".paper-flap")].find((f) => f.style.display === "block");
+      const wrap = flap && [...sr.querySelectorAll(".dogear-corner")].find((w) => w.closest(".foldout,.paper-stack"));
+      if (wrap) {
+        // the two siblings under their common ancestor decide the paint order
+        let a = flap; while (!a.parentElement.contains(wrap)) a = a.parentElement;
+        let b = wrap; while (b.parentElement !== a.parentElement) b = b.parentElement;
+        const after = !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_FOLLOWING);
+        window.__tease = { teased: true, flapOver: z(a) > z(b) || (z(a) === z(b) && after), flapZ: z(a), cornerZ: z(b) };
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+  await page.locator("expandable-magazine-banner").first().click({ position: { x: 20, y: 20 } });
+  await page.mouse.move(2, 2);
+  await page.waitForTimeout(3500);
+  const c = await page.evaluate(() =>
+    document.querySelector("expandable-magazine-banner").shadowRoot
+      .querySelector(".foldout .dogear-corner, .paper-stack .dogear-corner")?.getBoundingClientRect().toJSON());
+  if (c) await page.mouse.move(c.x - 200, c.y + 300); // onto the sheet → hover tease
+  await page.waitForTimeout(2000);
+  const r = await page.evaluate(() => window.__tease ?? { teased: false });
+  await page.close();
+  return { name: `${fixture}-tease`, ok: r.teased && r.flapOver && errors.length === 0, ...r, errors: errors.slice(0, 2) };
+}
+
 // A video background must never let the page's own colour reach the
 // screen — not in the ad box while the clip is still arriving, and not on
 // the reader's cover. Both used to happen, in two separate render paths
@@ -313,6 +356,7 @@ const vids = [
   await probeVideoBg(browser, { poster: true }),
   await probeVideoBg(browser, { poster: false }),
 ];
+const teases = [await probeTeasePaint(browser, "focus-ring"), await probeTeasePaint(browser, "foldout")];
 await browser.close();
 server.close();
 
@@ -370,6 +414,13 @@ for (const v of vids) {
     `blank=${v.blankMs}ms atReveal=${v.atReveal} pageColourInReader=${v.readerColourSeen}` +
     (v.poster ? "" : ` waitedForClip=${waited}`) +
     (v.errors.length ? `  err: ${v.errors.join(" | ")}` : "")
+  );
+}
+for (const t of teases) {
+  if (!t.ok) failed++;
+  console.log(
+    `${(t.ok ? "ok" : "FAIL").padEnd(10)} ${t.name.padEnd(22)} teased=${t.teased} flapOverCorner=${t.flapOver} ` +
+    `flapZ=${t.flapZ} cornerZ=${t.cornerZ}` + (t.errors.length ? `  err: ${t.errors.join(" | ")}` : "")
   );
 }
 process.exit(failed ? 1 : 0);

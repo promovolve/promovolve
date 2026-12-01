@@ -3549,12 +3549,15 @@ function buildDogEar(
     if (to > 0 && !peelFlap) {
       // The flap is a SIBLING of the sheet (in pageBox), so the sheet's
       // keptClip doesn't clip it away; its own cutClip+transform place it.
+      // Above the corner button (z 5): the Fold-out mounts both in
+      // .foldout, where a lower flap let the dotted crease hint draw
+      // across the folded paper.
       peelFlap = document.createElement("div");
       peelFlap.className = "paper-flap";
       peelFlap.appendChild(buildGrainOverlay());
       Object.assign(peelFlap.style, {
         position: "absolute", inset: "0", display: "none",
-        pointerEvents: "none", zIndex: "4",
+        pointerEvents: "none", zIndex: "6",
       });
       pageBox.appendChild(peelFlap);
     }

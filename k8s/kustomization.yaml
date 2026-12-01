@@ -166,5 +166,5 @@ images:
     digest: sha256:8b8b855a68c10dd959bc608aa88451449ec74851cbd69e019b9450b4135f6f3f
   - name: promovolve/platform
     newName: docker.io/hanishi/promovolve-platform
-    # build: a465f9c 2026-11-28T05:24Z (Deploy run 46110682354)
-    digest: sha256:192df458417b415942910adae88a3d7e679359beca450924114555d4221bd66f
+    # build: d5443f3 2026-12-01T04:16Z (Deploy run 46573982552)
+    digest: sha256:df5567916235570311d3f07e4e8beed075e176aab1591eb817effa0dee51b2b9

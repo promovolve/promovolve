@@ -110,7 +110,7 @@ configMapGenerator:
       # config. The API (envFrom) and platform (configMapKeyRef) both read it.
       # WRITTEN BY CI: deploy.yml's publish-banner job updates this line via
       # scripts/pin-banner-url.sh after each R2 publish — do not hand-edit.
-      - BANNER_SCRIPT_URL=https://pub-7ab486148c8740dbb2cc31c5072eb91c.r2.dev/js/expandable-magazine-banner.066eae83c1.js
+      - BANNER_SCRIPT_URL=https://pub-7ab486148c8740dbb2cc31c5072eb91c.r2.dev/js/expandable-magazine-banner.e60b469506.js
       # Gemini rate limiter (GeminiRateLimiter.scala reads these from env).
       # Defaults are sized for the AI Studio FREE tier (8 RPM / burst 5), which
       # makes a multi-page crawl queue past the 30s acquire deadline → pages
@@ -162,9 +162,9 @@ secretGenerator:
 images:
   - name: promovolve/api
     newName: docker.io/hanishi/promovolve-api
-    # build: e0ea1c4 2026-11-22T03:38Z (Deploy run 44980549093)
-    digest: sha256:15e5d3a1a2d009f04497a74f31e2af22c190de85e144d033e2790da45994648f
+    # build: 496d416 2026-11-28T05:42Z (Deploy run 46112442195)
+    digest: sha256:8b8b855a68c10dd959bc608aa88451449ec74851cbd69e019b9450b4135f6f3f
   - name: promovolve/platform
     newName: docker.io/hanishi/promovolve-platform
-    # build: 5f812d8 2026-11-22T03:21Z (Deploy run 44979463535)
-    digest: sha256:a502597f0b5f9a2fd04abfd92d67d3a500c9eba7b0752f7d9026f423ff37b0f4
+    # build: d5443f3 2026-12-01T04:16Z (Deploy run 46573982552)
+    digest: sha256:df5567916235570311d3f07e4e8beed075e176aab1591eb817effa0dee51b2b9

@@ -12,7 +12,8 @@
 #   docker build -f platform/Dockerfile -t promovolve/platform:dev platform
 
 # ---- css stage ----
-FROM node:24-alpine AS css
+# Shared Tailwind lockfile keeps local and in-image CSS builds aligned.
+FROM node:26-alpine AS css
 ARG BUILDKIT_SBOM_SCAN_STAGE=true
 WORKDIR /css
 COPY tailwind/package.json tailwind/package-lock.json ./tailwind/

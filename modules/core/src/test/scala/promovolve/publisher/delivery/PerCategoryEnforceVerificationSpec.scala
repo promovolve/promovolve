@@ -7,7 +7,7 @@ import promovolve.publisher.{ CDNPath, CandidateView, MimeType }
 import promovolve.publisher.delivery.Protocol.BatchSlotSpec
 
 /**
- * VERIFICATION — the "3 campaigns at $1/$2/$3, each its own category" test.
+ * VERIFICATION — the "3 campaigns at \$1/\$2/\$3, each its own category" test.
  *
  * Drives the REAL `AdServer.pickBestForSlot` once per category page (each a
  * single-bidder monopoly auction) under OFF vs ENFORCE floor config, and

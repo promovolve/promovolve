@@ -11,9 +11,9 @@ import promovolve.SiteId
  * of a market where three advertisers bid in three DISJOINT categories, so
  * they never compete head-to-head:
  *
- *   A → category "ca", maxCpm $3
- *   B → category "cb", maxCpm $4
- *   C → category "cc", maxCpm $5
+ *   A → category "ca", maxCpm \$3
+ *   B → category "cb", maxCpm \$4
+ *   C → category "cc", maxCpm \$5
  *
  * Each category is therefore a single-bidder MONOPOLY auction. The only
  * thing the optimizer can't observe — who wins and what they pay — is the

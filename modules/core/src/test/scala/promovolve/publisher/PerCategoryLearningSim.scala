@@ -16,7 +16,7 @@ import promovolve.SiteId
  *   - one `observe()` per category per tick.
  *
  * Shows that over ONE mixed-category traffic stream, per-category floors
- * diverge to each category's own value ($3/$4/$5), whereas a single blended
+ * diverge to each category's own value (\$3/\$4/\$5), whereas a single blended
  * optimizer over the same traffic collapses to one compromise floor.
  *
  *   sbt "core/testOnly promovolve.publisher.PerCategoryLearningSim"

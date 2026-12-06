@@ -31,6 +31,9 @@ ThisBuild / scalacOptions :=
     "-unchecked",
     "-deprecation",
     "-Werror",
+    // `$name` in Scaladoc warns, but `doc` still succeeds. Cook at compile
+    // time so -Werror fails the build.
+    "-Xcook-comments",
     "-encoding", "utf8",
     "-Xmax-inlines:128",
     // Permanent guardrails for the two unused-symbol categories with the

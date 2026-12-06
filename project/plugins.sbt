@@ -9,5 +9,5 @@ addSbtPlugin("io.spray" % "sbt-revolver" % "0.10.0")
 // from .proto; schema-defined messages make the jackson-null class of bug
 // (bare tuples deserializing to null → Artery inbound stream death)
 // structurally impossible.
-addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.0.7")
+addSbtPlugin("com.thesamet" % "sbt-protoc" % "1.0.8")
 libraryDependencies += "com.thesamet.scalapb" %% "compilerplugin" % "0.11.21"

@@ -3,6 +3,9 @@ version: 2
 # Keep Dependabot's default `dependencies` label.
 # Version-type filters restrict routine updates without excluding security fixes.
 # playwright-java groups the Docker image and Maven pin into one PR.
+# Cooldown is excluded for both. MCR has no publication date, so the image
+# moves immediately while a cooled Maven pin waits, and the group PR can
+# contain only one of them. scripts/check-playwright-java-pin.py rejects that.
 multi-ecosystem-groups:
   playwright-java:
     schedule:
@@ -170,6 +173,8 @@ updates:
     directory: "/"
     cooldown:
       default-days: 7
+      exclude:
+        - "playwright/java"
     patterns: ["playwright/java"]
     allow:
       - dependency-name: "playwright/java"
@@ -182,6 +187,8 @@ updates:
     directory: "/"
     cooldown:
       default-days: 7
+      exclude:
+        - "com.microsoft.playwright:playwright"
     patterns: ["com.microsoft.playwright:playwright"]
     allow:
       - dependency-name: "com.microsoft.playwright:playwright"

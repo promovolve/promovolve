@@ -12,7 +12,7 @@ workflows:
         - 'docker/build-push-action@v7.4.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'dorny/paths-filter@v4.0.3'
-        - 'sbt/setup-sbt@v1.5.14'
+        - 'sbt/setup-sbt@v1.5.16'
     '.github/workflows/crawler-list-refresh.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
@@ -145,9 +145,9 @@ dependencies:
         commit: 'sha1-3da1e46a907576cefaa90c484278bb5b259dd395'
         owner_id: 71461757
         repo_id: 308778062
-    'sbt/setup-sbt@v1.5.14':
-        ref: 'v1.5.14'
-        commit: 'sha1-67d461eba2c4753196c230e02da850757ba4775e'
+    'sbt/setup-sbt@v1.5.16':
+        ref: 'v1.5.16'
+        commit: 'sha1-20cf087132cf939c160f0e53f87ba33634003e3e'
         owner_id: 1158012
         repo_id: 818716839
         uses:

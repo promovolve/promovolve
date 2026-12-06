@@ -1,4 +1,4 @@
-"""Check whether a Dependabot patch only modifies supported dependency files."""
+"""Check whether a Dependabot patch/minor only modifies supported dependency files."""
 
 import json
 import os
@@ -6,9 +6,10 @@ from pathlib import Path
 import re
 
 PATCH = "version-update:semver-patch"
+MINOR = "version-update:semver-minor"
 STABLE_VERSION = re.compile(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 
-PATCH_FILES = {
+ALLOWED_FILES = {
     "npm_and_yarn": {
         f"platform/{workspace}/{filename}"
         for workspace in ("banner-bootstrap", "banner-component", "creative-designer", "dashboard-tests")
@@ -16,15 +17,37 @@ PATCH_FILES = {
     },
     "go_modules": {"platform/go.mod", "platform/go.sum"},
     "sbt": {"build.sbt", "project/plugins.sbt"},
+    "pip": {"scripts/rl-test/requirements.txt"},
+    # Omit dependabot-auto-review.yml so the approving workflow cannot auto-merge its own edits.
+    "github_actions": {
+        ".github/workflows/actions.lock",
+        ".github/workflows/ci.yml",
+        ".github/workflows/crawler-list-refresh.yml",
+        ".github/workflows/deploy.yml",
+        ".github/workflows/verify-lockfile.yml",
+        ".github/workflows/wp-plugin-build.yml",
+        ".github/workflows/wp-plugin-release.yml",
+    },
 }
 
 
-def is_patch(update):
-    if update.get("updateType") != PATCH:
+def stable_version(value):
+    match = STABLE_VERSION.fullmatch(value)
+    return tuple(map(int, match.groups())) if match else None
+
+
+def is_allowed_update(update):
+    # Trust Dependabot's updateType, then confirm the version pair matches that claim.
+    kind = update.get("updateType")
+    old = stable_version(update.get("prevVersion", ""))
+    new = stable_version(update.get("newVersion", ""))
+    if not old or not new or old[0] != new[0]:
         return False
-    old = STABLE_VERSION.fullmatch(update.get("prevVersion", ""))
-    new = STABLE_VERSION.fullmatch(update.get("newVersion", ""))
-    return bool(old and new and old.groups()[:2] == new.groups()[:2] and int(old[3]) < int(new[3]))
+    if kind == PATCH:
+        return old[1] == new[1] and old[2] < new[2]
+    if kind == MINOR:
+        return old[1] < new[1]
+    return False
 
 
 def is_eligible(updates, changed_files):
@@ -32,7 +55,7 @@ def is_eligible(updates, changed_files):
         return False
     if not isinstance(changed_files, list) or not changed_files:
         return False
-    if not all(isinstance(update, dict) and is_patch(update) for update in updates):
+    if not all(isinstance(update, dict) and is_allowed_update(update) for update in updates):
         return False
     if not all(
         isinstance(file, dict)
@@ -45,7 +68,7 @@ def is_eligible(updates, changed_files):
     ecosystems = {update.get("packageEcosystem") for update in updates}
     if len(ecosystems) != 1:
         return False
-    allowed_files = PATCH_FILES.get(ecosystems.pop(), set())
+    allowed_files = ALLOWED_FILES.get(ecosystems.pop(), set())
     filenames = {file["filename"] for file in changed_files}
     return filenames <= allowed_files
 

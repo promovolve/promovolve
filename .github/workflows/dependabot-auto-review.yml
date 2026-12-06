@@ -103,5 +103,5 @@ jobs:
 
           gh api --method POST "repos/$GITHUB_REPOSITORY/pulls/$PR/reviews" \
             -f event=APPROVE -f commit_id="$HEAD_SHA" \
-            -f body='Auto-approved as a Dependabot SemVer patch in CI-covered manifests.' >/dev/null
+            -f body='Auto-approved as a Dependabot SemVer patch or minor in CI-covered manifests.' >/dev/null
           gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --auto --squash --match-head-commit "$HEAD_SHA"

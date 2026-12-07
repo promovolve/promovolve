@@ -182,7 +182,7 @@ lazy val commonSettings = Seq(
     "org.apache.commons"      % "commons-math3"                % "3.6.1",  // Beta distribution for Thompson Sampling
     "com.github.blemale"     %% "scaffeine"                    % "5.3.0",  // Scala wrapper for Caffeine cache
     "com.google.guava"        % "guava"                        % "33.8.0-jre",  // InternetDomainName (public-suffix eTLD+1 for auto-approve trust)
-    "com.sksamuel.scrimage"   % "scrimage-webp"                % "4.3.0",   // WebP encoder (bundles cwebp/dwebp native binaries)
+    "com.sksamuel.scrimage"   % "scrimage-webp"                % "4.6.11",   // WebP encoder (bundles cwebp/dwebp native binaries)
     "org.apache.pekko"       %% "pekko-connectors-s3"          % "1.2.0",   // S3/R2 connector (streaming)
     "com.softwaremill.sttp.tapir" %% "tapir-pekko-http-server" % tapirVersion,
     "com.softwaremill.sttp.tapir" %% "tapir-json-spray"        % tapirVersion,

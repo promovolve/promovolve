@@ -77,6 +77,53 @@ class DependabotAutoReviewTest(unittest.TestCase):
             )
         )
 
+    def test_allows_sbt_version_patch_in_build_properties(self):
+        self.assertTrue(
+            policy.is_eligible(
+                [
+                    update(
+                        dependencyName="org.scala-sbt:sbt",
+                        packageEcosystem="sbt",
+                        directory="/",
+                        dependencyType="direct:production",
+                        updateType=policy.PATCH,
+                        prevVersion="1.13.0",
+                        newVersion="1.13.1",
+                    )
+                ],
+                [{"filename": "project/build.properties", "status": "modified"}],
+            )
+        )
+
+    def test_allows_r2_local_patch_and_minor(self):
+        self.assertTrue(
+            policy.is_eligible(
+                [
+                    update(
+                        dependencyName="sharp",
+                        packageEcosystem="npm_and_yarn",
+                        directory="/dev/r2-local",
+                        updateType=policy.PATCH,
+                        prevVersion="0.35.4",
+                        newVersion="0.35.5",
+                    ),
+                    update(
+                        dependencyName="wrangler",
+                        packageEcosystem="npm_and_yarn",
+                        directory="/dev/r2-local",
+                        dependencyType="direct:development",
+                        updateType=policy.MINOR,
+                        prevVersion="4.146.0",
+                        newVersion="4.149.0",
+                    ),
+                ],
+                [
+                    {"filename": "dev/r2-local/package.json", "status": "modified"},
+                    {"filename": "dev/r2-local/package-lock.json", "status": "modified"},
+                ],
+            )
+        )
+
     def test_allows_pip_requirements_patch(self):
         self.assertTrue(
             policy.is_eligible(

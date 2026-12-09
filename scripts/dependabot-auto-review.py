@@ -14,9 +14,12 @@ ALLOWED_FILES = {
         f"platform/{workspace}/{filename}"
         for workspace in ("banner-bootstrap", "banner-component", "creative-designer", "dashboard-tests")
         for filename in ("package.json", "package-lock.json")
+    } | {
+        f"dev/r2-local/{filename}"
+        for filename in ("package.json", "package-lock.json")
     },
     "go_modules": {"platform/go.mod", "platform/go.sum"},
-    "sbt": {"build.sbt", "project/plugins.sbt"},
+    "sbt": {"build.sbt", "project/plugins.sbt", "project/build.properties"},
     "pip": {"scripts/rl-test/requirements.txt"},
     # Omit dependabot-auto-review.yml so the approving workflow cannot auto-merge its own edits.
     "github_actions": {

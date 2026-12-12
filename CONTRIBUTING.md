@@ -68,7 +68,7 @@ services. R2, LLM, and
 production cluster integration are outside these checks; no deployment credentials
 are required, and test containers, volumes, and networks are cleaned up automatically.
 
-On an arm64 Docker host, with JDK 21, Python 3, Buildx, and Docker Compose installed:
+On an arm64 Docker host, with JDK 25, Python 3, Buildx, and Docker Compose installed:
 
 ```bash
 python3 scripts/test-docker-config.py

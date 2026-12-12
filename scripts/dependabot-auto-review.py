@@ -12,7 +12,7 @@ STABLE_VERSION = re.compile(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*
 ALLOWED_FILES = {
     "npm_and_yarn": {
         f"platform/{workspace}/{filename}"
-        for workspace in ("banner-bootstrap", "banner-component", "creative-designer", "dashboard-tests")
+        for workspace in ("banner-bootstrap", "banner-component", "creative-designer", "dashboard-tests", "tailwind")
         for filename in ("package.json", "package-lock.json")
     } | {
         f"dev/r2-local/{filename}"

@@ -10,8 +10,8 @@ import promovolve.publisher.{ CDNPath, CandidateView, MimeType, ServeView }
  * second creative is not a competitor: letting it set the runner-up
  * score prices the winner against itself, i.e. near its own bid.
  *
- * A bids $5 with two equally good creatives, B bids $2 with the same
- * quality. A wins and must clear near B's $2, not near its own $5.
+ * A bids \$5 with two equally good creatives, B bids \$2 with the same
+ * quality. A wins and must clear near B's \$2, not near its own \$5.
  */
 class RunnerUpOtherCampaignSpec extends AnyWordSpec with Matchers {
 

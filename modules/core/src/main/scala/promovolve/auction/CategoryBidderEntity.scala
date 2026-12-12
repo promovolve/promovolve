@@ -231,11 +231,11 @@ object CategoryBidderEntity {
      *
      * There is no cutoff relative to the top bid. An 80%-of-winner cutoff
      * used to drop far-lower bids, but it was measured from bids that
-     * could not serve (a pending $10 knocked out an approved $1.50, leaving
+     * could not serve (a pending \$10 knocked out an approved \$1.50, leaving
      * the category with no servable demand), and a cut-off approved bid
-     * vanished from the floor stats: a $10 + $1 category read as a $10
-     * monopoly (floor $9.90), then as two bidders once $1 was floor-
-     * rejected (floor $0.99), flipping every tick. Quality-adjusted
+     * vanished from the floor stats: a \$10 + \$1 category read as a \$10
+     * monopoly (floor \$9.90), then as two bidders once \$1 was floor-
+     * rejected (floor \$0.99), flipping every tick. Quality-adjusted
      * pricing already ranks diverse bids; the cap bounds the pool.
      */
     def selectCampaigns(maxCampaigns: Int): Vector[CampaignBid] =

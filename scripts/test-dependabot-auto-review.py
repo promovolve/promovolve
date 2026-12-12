@@ -77,6 +77,24 @@ class DependabotAutoReviewTest(unittest.TestCase):
             )
         )
 
+    def test_allows_tailwind_lockfile_patch(self):
+        self.assertTrue(
+            policy.is_eligible(
+                [
+                    update(
+                        dependencyName="postcss",
+                        packageEcosystem="npm_and_yarn",
+                        directory="/platform/tailwind",
+                        dependencyType="indirect",
+                        updateType=policy.PATCH,
+                        prevVersion="8.5.33",
+                        newVersion="8.5.34",
+                    )
+                ],
+                [{"filename": "platform/tailwind/package-lock.json", "status": "modified"}],
+            )
+        )
+
     def test_allows_sbt_version_patch_in_build_properties(self):
         self.assertTrue(
             policy.is_eligible(

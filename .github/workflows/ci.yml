@@ -365,7 +365,7 @@ jobs:
         if: matrix.image == 'api'
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: "25"
       - name: Smoke test packaged runtime
         run: python3 scripts/smoke-docker.py ${{ matrix.image }} promovolve-${{ matrix.image }}:ci
       - name: Record verified image

@@ -132,7 +132,7 @@ def smoke(kind, image):
                 print("PASS platform: embedded Designer and Tailwind assets", flush=True)
             else:
                 docker("cp", f"{app}:/app/lib", str(temp / "lib"))
-                run(["javac", "--release", "21", "-cp", str(temp / "lib" / "*"),
+                run(["javac", "--release", "25", "-cp", str(temp / "lib" / "*"),
                      "-d", str(temp), str(ROOT / "scripts/docker-smoke/BrowserSmoke.java")])
                 # Use the final image's jars, JRE and browser; never download a browser at runtime.
                 containers.append(browser)

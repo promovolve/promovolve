@@ -186,7 +186,7 @@ lazy val commonSettings = Seq(
     "com.github.blemale"     %% "scaffeine"                    % "5.3.0",  // Scala wrapper for Caffeine cache
     "com.google.guava"        % "guava"                        % "33.8.0-jre",  // InternetDomainName (public-suffix eTLD+1 for auto-approve trust)
     "com.sksamuel.scrimage"   % "scrimage-webp"                % "4.6.11",   // WebP encoder (bundles cwebp/dwebp native binaries)
-    "org.apache.pekko"       %% "pekko-connectors-s3"          % "1.2.0",   // S3/R2 connector (streaming)
+    "org.apache.pekko"       %% "pekko-connectors-s3"          % "1.3.0",   // S3/R2 connector (streaming)
     "com.softwaremill.sttp.tapir" %% "tapir-pekko-http-server" % tapirVersion,
     "com.softwaremill.sttp.tapir" %% "tapir-json-spray"        % tapirVersion,
     "com.softwaremill.sttp.tapir" %% "tapir-openapi-docs"      % tapirVersion,

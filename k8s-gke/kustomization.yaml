@@ -108,3 +108,30 @@ patches:
       - op: replace
         path: /spec/volumeClaimTemplates/0/spec/resources/requests/storage
         value: 4Gi
+
+  # SINGLE NODE (2026-12-18): the node is shared with Promoreel, so Promovolve
+  # runs as ONE api pod carrying every role (application-app.conf already
+  # lists all four) and the singleton tier is parked. That frees ~2.5Gi of
+  # requests. Restore the 3-member cluster by deleting these two patches and
+  # the api-config merge below.
+  - target:
+      kind: StatefulSet
+      name: promovolve-api
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 1
+  - target:
+      kind: StatefulSet
+      name: promovolve-singleton
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 0
+
+configMapGenerator:
+  # A cluster of one forms from one contact point (base: 2).
+  - name: api-config
+    behavior: merge
+    literals:
+      - PEKKO_BOOTSTRAP_REQUIRED_CONTACT_POINTS=1

@@ -271,6 +271,132 @@ class DependabotAutoReviewTest(unittest.TestCase):
             )
         )
 
+    def playwright_pair(self, old, new, kind, image_suffix="-jammy"):
+        return [
+            update(
+                dependencyName="playwright/java",
+                packageEcosystem="playwright_java-579b075d37",
+                updateType=kind,
+                prevVersion=f"v{old}{image_suffix}",
+                newVersion=f"v{new}{image_suffix}",
+            ),
+            update(
+                dependencyName="com.microsoft.playwright:playwright",
+                packageEcosystem="playwright_java-579b075d37",
+                updateType=kind,
+                prevVersion=old,
+                newVersion=new,
+            ),
+        ]
+
+    def test_allows_playwright_java_image_and_library_minor(self):
+        self.assertTrue(
+            policy.is_eligible(
+                self.playwright_pair("1.65.2", "1.66.0", policy.MINOR),
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "build.sbt", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_allows_playwright_java_patch(self):
+        self.assertTrue(
+            policy.is_eligible(
+                self.playwright_pair("1.65.2", "1.65.3", policy.PATCH),
+                [
+                    {"filename": "build.sbt", "status": "modified"},
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_rejects_playwright_java_when_pins_differ(self):
+        updates = self.playwright_pair("1.65.2", "1.66.0", policy.MINOR)
+        updates[1]["newVersion"] = "1.66.1"
+        self.assertFalse(
+            policy.is_eligible(
+                updates,
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "build.sbt", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_rejects_playwright_java_major_labeled_minor(self):
+        # Minor still increases, so a missing major check would approve this.
+        self.assertFalse(
+            policy.is_eligible(
+                self.playwright_pair("1.65.2", "2.66.0", policy.MINOR),
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "build.sbt", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_rejects_playwright_java_when_old_pins_differ(self):
+        updates = self.playwright_pair("1.65.2", "1.66.0", policy.MINOR)
+        updates[0]["prevVersion"] = "v1.65.1-jammy"
+        self.assertFalse(
+            policy.is_eligible(
+                updates,
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "build.sbt", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_rejects_playwright_java_when_one_of_two_files_is_outside(self):
+        self.assertFalse(
+            policy.is_eligible(
+                self.playwright_pair("1.65.2", "1.66.0", policy.MINOR),
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "k8s/README.md", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_rejects_playwright_java_when_update_types_disagree(self):
+        updates = self.playwright_pair("1.65.2", "1.66.0", policy.MINOR)
+        updates[1]["updateType"] = policy.PATCH
+        self.assertFalse(
+            policy.is_eligible(
+                updates,
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "build.sbt", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_rejects_playwright_java_noble_tag(self):
+        self.assertFalse(
+            policy.is_eligible(
+                self.playwright_pair("1.65.2", "1.66.0", policy.MINOR, image_suffix="-noble"),
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "build.sbt", "status": "modified"},
+                ],
+            )
+        )
+
+    def test_rejects_playwright_java_leading_zero_on_the_image_tag(self):
+        updates = self.playwright_pair("1.65.2", "1.66.0", policy.MINOR)
+        updates[0]["newVersion"] = "v1.66.00-jammy"
+        self.assertFalse(
+            policy.is_eligible(
+                updates,
+                [
+                    {"filename": "Dockerfile.api", "status": "modified"},
+                    {"filename": "build.sbt", "status": "modified"},
+                ],
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

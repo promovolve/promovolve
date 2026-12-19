@@ -8,6 +8,11 @@ import re
 PATCH = "version-update:semver-patch"
 MINOR = "version-update:semver-minor"
 STABLE_VERSION = re.compile(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
+# Dockerfile.api pins the jammy tag only.
+JAMMY_TAG = re.compile(r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)-jammy")
+PLAYWRIGHT_IMAGE = "playwright/java"
+PLAYWRIGHT_LIBRARY = "com.microsoft.playwright:playwright"
+PLAYWRIGHT_FILES = frozenset({"Dockerfile.api", "build.sbt"})
 
 ALLOWED_FILES = {
     "npm_and_yarn": {
@@ -34,17 +39,17 @@ ALLOWED_FILES = {
 }
 
 
-def stable_version(value):
-    match = STABLE_VERSION.fullmatch(value)
+def version_tuple(pattern, value):
+    match = pattern.fullmatch(value or "")
     return tuple(map(int, match.groups())) if match else None
 
 
-def is_allowed_update(update):
-    # Trust Dependabot's updateType, then confirm the version pair matches that claim.
-    kind = update.get("updateType")
-    old = stable_version(update.get("prevVersion", ""))
-    new = stable_version(update.get("newVersion", ""))
-    if not old or not new or old[0] != new[0]:
+def stable_version(value):
+    return version_tuple(STABLE_VERSION, value)
+
+
+def release_bump(kind, old, new):
+    if old[0] != new[0]:
         return False
     if kind == PATCH:
         return old[1] == new[1] and old[2] < new[2]
@@ -53,11 +58,57 @@ def is_allowed_update(update):
     return False
 
 
+def is_allowed_update(update):
+    # Trust Dependabot's updateType, then confirm the version pair matches that claim.
+    old = stable_version(update.get("prevVersion", ""))
+    new = stable_version(update.get("newVersion", ""))
+    if not old or not new:
+        return False
+    return release_bump(update.get("updateType"), old, new)
+
+
+def playwright_java_bump(updates, changed_files):
+    # The group id is not an allowlist key, and a one-file group PR must stay manual.
+    if len(changed_files) != 2 or len(updates) != 2:
+        return False
+    if not all(isinstance(update, dict) for update in updates):
+        return False
+    if not all(
+        isinstance(file, dict)
+        and file.get("status") == "modified"
+        and file.get("filename") in PLAYWRIGHT_FILES
+        for file in changed_files
+    ):
+        return False
+    if {file["filename"] for file in changed_files} != PLAYWRIGHT_FILES:
+        return False
+
+    parsed = {}
+    for update in updates:
+        name = update.get("dependencyName")
+        if name == PLAYWRIGHT_IMAGE:
+            pattern = JAMMY_TAG
+        elif name == PLAYWRIGHT_LIBRARY:
+            pattern = STABLE_VERSION
+        else:
+            return False
+        if name in parsed:
+            return False
+        old = version_tuple(pattern, update.get("prevVersion", ""))
+        new = version_tuple(pattern, update.get("newVersion", ""))
+        if not old or not new or not release_bump(update.get("updateType"), old, new):
+            return False
+        parsed[name] = (old, new)
+    return parsed[PLAYWRIGHT_IMAGE] == parsed[PLAYWRIGHT_LIBRARY]
+
+
 def is_eligible(updates, changed_files):
     if not isinstance(updates, list) or not updates:
         return False
     if not isinstance(changed_files, list) or not changed_files:
         return False
+    if playwright_java_bump(updates, changed_files):
+        return True
     if not all(isinstance(update, dict) and is_allowed_update(update) for update in updates):
         return False
     if not all(

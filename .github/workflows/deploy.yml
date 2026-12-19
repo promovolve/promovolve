@@ -285,6 +285,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read         # the push uses the deploy key
+      id-token: write        # job permissions replace workflow permissions
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -295,10 +296,9 @@ jobs:
 
       - name: Create pin-back App token
         id: pin-back-app-token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.PIN_BACK_APP_CLIENT_ID }}
-          private-key: ${{ secrets.PIN_BACK_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: promovolve
           permission-pull-requests: write
@@ -353,9 +353,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read         # the push uses the deploy key
-      id-token: write        # Job-level permissions REPLACE the top-level
-                             # pair, so WIF's id-token must be respelled
-                             # here or the gcloud auth step breaks.
+      id-token: write        # job permissions replace workflow permissions
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -420,10 +418,9 @@ jobs:
       # correct while this line is true.
       - name: Create pin-back App token
         id: pin-back-app-token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.PIN_BACK_APP_CLIENT_ID }}
-          private-key: ${{ secrets.PIN_BACK_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: promovolve
           permission-pull-requests: write
@@ -452,6 +449,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      id-token: write        # job permissions replace workflow permissions
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -476,10 +474,9 @@ jobs:
       - name: Create pin-back App token
         id: app-token
         if: steps.pin-pr.outputs.pr != ''
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.PIN_BACK_APP_CLIENT_ID }}
-          private-key: ${{ secrets.PIN_BACK_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: promovolve
           permission-pull-requests: write

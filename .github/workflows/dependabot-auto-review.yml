@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
+  id-token: write
 
 concurrency:
   group: dependabot-auto-review-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
@@ -25,7 +26,7 @@ jobs:
       PR: ${{ github.event.pull_request.number }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      # Only the base revision is trusted with the App private key.
+      # Run policy from the base revision only.
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.base.sha }}
@@ -66,10 +67,9 @@ jobs:
       - name: Create Promovolve App token
         if: steps.policy.outputs.eligible == 'true'
         id: app-token
-        uses: actions/create-github-app-token@v3.4.0
+        uses: actions/create-github-app-token@v3.5.0
         with:
           client-id: ${{ vars.PIN_BACK_APP_CLIENT_ID }}
-          private-key: ${{ secrets.PIN_BACK_APP_PRIVATE_KEY }}
           owner: ${{ github.repository_owner }}
           repositories: promovolve
           permission-pull-requests: write

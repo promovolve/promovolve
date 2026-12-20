@@ -44,11 +44,19 @@ updates:
     labels:
       - dependencies
     # Slick modules share a release; unrelated dependencies need separate reviews.
+    # sbt-protoc and ScalaPB compilerplugin share protoc-bridge; a one-sided bump fails eviction.
     groups:
       slick-patch:
         applies-to: "version-updates"
         patterns: ["com.typesafe.slick:slick_*", "com.typesafe.slick:slick-hikaricp_*"]
         update-types: ["patch"]
+      scalapb:
+        applies-to: "version-updates"
+        patterns: ["com.thesamet:sbt-protoc", "com.thesamet.scalapb:compilerplugin*"]
+        update-types: ["minor", "patch"]
+      scalapb-security:
+        applies-to: "security-updates"
+        patterns: ["com.thesamet:sbt-protoc", "com.thesamet.scalapb:compilerplugin*"]
 
   - package-ecosystem: "npm"
     directories:

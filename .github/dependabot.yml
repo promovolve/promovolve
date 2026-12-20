@@ -105,6 +105,15 @@ updates:
           - "version-update:semver-patch"
     labels:
       - dependencies
+    # OpenTelemetry stable modules share a release version.
+    groups:
+      opentelemetry:
+        applies-to: "version-updates"
+        patterns: ["go.opentelemetry.io/otel*"]
+        update-types: ["minor", "patch"]
+      opentelemetry-security:
+        applies-to: "security-updates"
+        patterns: ["go.opentelemetry.io/otel*"]
 
   - package-ecosystem: "pip"
     directory: "/scripts/rl-test"

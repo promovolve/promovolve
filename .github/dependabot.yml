@@ -24,7 +24,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       - dependency-name: "*"
         update-types:
@@ -64,7 +63,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       - dependency-name: "*"
         update-types:
@@ -92,7 +90,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       - dependency-name: "*"
         update-types:
@@ -109,7 +106,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       - dependency-name: "*"
         update-types:
@@ -126,7 +122,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       - dependency-name: "*"
         update-types:
@@ -145,7 +140,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       # Wildcard allow and explicit ignore rules both trigger parsing of unsupported
       # sbtscala/scala-sbt composite tags. Maintain that image manually for now.
@@ -207,7 +201,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       - dependency-name: "*"
         update-types:
@@ -224,7 +217,6 @@ updates:
       timezone: "Asia/Tokyo"
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 1
     allow:
       - dependency-name: "*"
         update-types:

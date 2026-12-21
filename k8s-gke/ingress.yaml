@@ -24,7 +24,7 @@ metadata:
   annotations:
     kubernetes.io/ingress.class: gce
     kubernetes.io/ingress.global-static-ip-name: promovolve-ingress
-    networking.gke.io/managed-certificates: promovolve-dashboard,promovolve-ads
+    networking.gke.io/managed-certificates: promovolve-dashboard,promovolve-ads,promoreel,mart
     networking.gke.io/v1beta1.FrontendConfig: promovolve
 spec:
   rules:
@@ -113,3 +113,28 @@ spec:
                 name: promovolve-api
                 port:
                   number: 8080
+    # Promoreel shares this load balancer (2026-12-18): its Service lives in this namespace, deployed
+    # from the Promoreel repo's deploy/k8s-gke, not by this kustomization.
+    # Not running Promoreel? Delete this rule, mart's below, and their two certificates (managed-cert.yaml
+    # and the annotation above): an ingress naming a missing Service may not sync at all.
+    - host: promoreel.programmer.llc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: promoreel
+                port:
+                  number: 8150
+    # Promoreel's demo member site, deployed with it.
+    - host: mart.programmer.llc
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: mart
+                port:
+                  number: 8142

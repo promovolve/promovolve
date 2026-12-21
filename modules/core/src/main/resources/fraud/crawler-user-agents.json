@@ -10464,6 +10464,19 @@
     ]
   },
   {
+    "pattern": "metricsmine\\/",
+    "url": "https://www.metricsmine.com/bot",
+    "instances": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 metricsmine/1.0 (+https://www.metricsmine.com/bot)",
+      "metricsmine/1.0 (+https://www.metricsmine.com/bot)"
+    ],
+    "description": "On-page SEO analyzer that fetches pages its users ask it to check and crawls the sites they added; requests are signed with Web Bot Auth",
+    "addition_date": "2026/12/15",
+    "tags": [
+      "seo"
+    ]
+  },
+  {
     "pattern": "MgidBot",
     "url": "https://www.mgid.com",
     "instances": [
@@ -13871,6 +13884,18 @@
     "description": "Bot of SoftByte BlackWidow",
     "tags": [
       "scanner"
+    ]
+  },
+  {
+    "pattern": "ScanMySEO\\/",
+    "url": "https://www.scanmyseo.com/cozmo-bot",
+    "instances": [
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 ScanMySEO/1.0 (+https://www.scanmyseo.com)"
+    ],
+    "addition_date": "2026/12/16",
+    "description": "Cozmo, the ScanMySEO website audit crawler; crawls a site when its owner or an authorised user requests an audit, obeys robots.txt and Crawl-delay, signs its HTTP-client requests with Web Bot Auth",
+    "tags": [
+      "seo"
     ]
   },
   {

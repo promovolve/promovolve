@@ -10605,6 +10605,19 @@
     ]
   },
   {
+    "pattern": "MistralAI-Index",
+    "addition_date": "2026/12/21",
+    "url": "https://docs.mistral.ai/robots",
+    "instances": [
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)"
+    ],
+    "description": "MistralAI-Index crawls the web to build the index for Mistral search, which helps answer questions in Vibe. Mistral says this content is not used to train its generative AI models.",
+    "tags": [
+      "ai-crawler",
+      "search-engine"
+    ]
+  },
+  {
     "pattern": "MistralAI-User",
     "addition_date": "2026/04/07",
     "url": "https://docs.mistral.ai/robots",
@@ -12424,6 +12437,21 @@
     "addition_date": "2026/04/17",
     "tags": [
       "seo"
+    ]
+  },
+  {
+    "pattern": "Parsebot\\/",
+    "addition_date": "2026/12/22",
+    "url": "https://parseapi.com/bot",
+    "instances": [
+      "Parsebot/1.0 (+https://parseapi.com/bot; hello@parseapi.com)"
+    ],
+    "description": "Parsebot is ParseAPI’s web crawler. It identifies website technologies and helps keep ParseAPI’s data up to date.",
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://parseapi.com/.well-known/http-message-signatures-directory"
+      }
     ]
   },
   {
@@ -14747,6 +14775,25 @@
     "description": "Contextual advertising and semantic content analysis crawler bot",
     "tags": [
       "advertising"
+    ]
+  },
+  {
+    "pattern": "site-monitor(-scan)?\\/",
+    "addition_date": "2026/12/22",
+    "url": "https://sitesinthewoods.com/scanner",
+    "instances": [
+      "site-monitor/1.0 (+https://sitesinthewoods.com/scanner#monitor)",
+      "site-monitor-scan/1.0 (+https://sitesinthewoods.com/scanner)"
+    ],
+    "description": "Website monitor and API scanner run by Sites in the Woods",
+    "tags": [
+      "monitoring"
+    ],
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://sitesinthewoods.com/.well-known/http-message-signatures-directory"
+      }
     ]
   },
   {

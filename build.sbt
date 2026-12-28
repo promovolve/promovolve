@@ -6,7 +6,7 @@ val pekkoVersion                = "1.4.0"
 val pekkoHttpVersion            = "1.4.0"
 val pekkoProjectionVersion      = "1.1.0"
 val pekkoManagementVersion      = "1.2.1"
-val logbackVersion              = "1.6.8"
+val logbackVersion              = "1.6.10"
 val pekkoQuartzSchedulerVersion = "1.3.0-pekko-1.1.x"
 val tapirVersion = "1.13.33"
 // Pinned with the image it starts (see PostgresTestContainer).
@@ -185,7 +185,7 @@ lazy val commonSettings = Seq(
     "org.apache.commons"      % "commons-math3"                % "3.6.1",  // Beta distribution for Thompson Sampling
     "com.github.blemale"     %% "scaffeine"                    % "5.3.0",  // Scala wrapper for Caffeine cache
     "com.google.guava"        % "guava"                        % "33.8.0-jre",  // InternetDomainName (public-suffix eTLD+1 for auto-approve trust)
-    "com.sksamuel.scrimage"   % "scrimage-webp"                % "4.6.13",   // WebP encoder (bundles cwebp/dwebp native binaries)
+    "com.sksamuel.scrimage"   % "scrimage-webp"                % "4.7.0",   // WebP encoder (bundles cwebp/dwebp native binaries)
     "org.apache.pekko"       %% "pekko-connectors-s3"          % "1.3.0",   // S3/R2 connector (streaming)
     "com.softwaremill.sttp.tapir" %% "tapir-pekko-http-server" % tapirVersion,
     "com.softwaremill.sttp.tapir" %% "tapir-json-spray"        % tapirVersion,

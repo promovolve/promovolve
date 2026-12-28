@@ -162,9 +162,9 @@ secretGenerator:
 images:
   - name: promovolve/api
     newName: docker.io/hanishi/promovolve-api
-    # build: 4037393 2026-12-20T13:37Z (Deploy run 50630666967)
-    digest: sha256:164f468e5a562011461ef409b76bd987bb1262c9242faa86c84bafb171268e36
+    # build: 136aa9c 2026-12-27T17:25Z (Deploy run 52143400355)
+    digest: sha256:0c5181535e0e05e3ac8a8a0e47dc3a9b7918bd55d4e6fdeb42d6937350bb93a2
   - name: promovolve/platform
     newName: docker.io/hanishi/promovolve-platform
-    # build: 9c8017a 2026-12-20T17:14Z (Deploy run 50654740854)
-    digest: sha256:2a1d0cbe34dbdc8d7ed12acaa5452558760f88dc733c72e37829a88e4c53b65f
+    # build: 136aa9c 2026-12-27T17:25Z (Deploy run 52143400355)
+    digest: sha256:75de46bd3af4b4f92e7eacf51cf612d1e47551563fc4a32d0ef81c0d26e2bf42

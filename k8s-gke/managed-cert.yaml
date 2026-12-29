@@ -31,3 +31,19 @@ metadata:
 spec:
   domains:
     - ads.programmer.llc          # ad serving + tracking (core api) — matches TRACKING_BASE_URL
+---
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: promoreel
+spec:
+  domains:
+    - promoreel.programmer.llc    # Promoreel (deployed from its own repo) — matches PROMOREEL_ORIGIN
+---
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: mart
+spec:
+  domains:
+    - mart.programmer.llc         # Promoreel's demo member site (deployed from Promoreel's repo)

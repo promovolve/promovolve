@@ -120,6 +120,13 @@ spec:
     - host: promoreel.programmer.llc
       http:
         paths:
+          - path: /addresses/   # its address files (deploy/addresses there)
+            pathType: Prefix
+            backend:
+              service:
+                name: addresses
+                port:
+                  number: 8080
           - path: /
             pathType: Prefix
             backend:

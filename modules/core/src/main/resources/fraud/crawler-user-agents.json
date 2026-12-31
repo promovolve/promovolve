@@ -10464,6 +10464,19 @@
     ]
   },
   {
+    "pattern": "metricsmine\\/",
+    "url": "https://www.metricsmine.com/bot",
+    "instances": [
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 metricsmine/1.0 (+https://www.metricsmine.com/bot)",
+      "metricsmine/1.0 (+https://www.metricsmine.com/bot)"
+    ],
+    "description": "On-page SEO analyzer that fetches pages its users ask it to check and crawls the sites they added; requests are signed with Web Bot Auth",
+    "addition_date": "2026/12/15",
+    "tags": [
+      "seo"
+    ]
+  },
+  {
     "pattern": "MgidBot",
     "url": "https://www.mgid.com",
     "instances": [
@@ -10589,6 +10602,19 @@
     "addition_date": "2026/04/17",
     "tags": [
       "seo"
+    ]
+  },
+  {
+    "pattern": "MistralAI-Index",
+    "addition_date": "2026/12/21",
+    "url": "https://docs.mistral.ai/robots",
+    "instances": [
+      "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; MistralAI-Index/1.0; +https://docs.mistral.ai/robots)"
+    ],
+    "description": "MistralAI-Index crawls the web to build the index for Mistral search, which helps answer questions in Vibe. Mistral says this content is not used to train its generative AI models.",
+    "tags": [
+      "ai-crawler",
+      "search-engine"
     ]
   },
   {
@@ -12414,6 +12440,21 @@
     ]
   },
   {
+    "pattern": "Parsebot\\/",
+    "addition_date": "2026/12/22",
+    "url": "https://parseapi.com/bot",
+    "instances": [
+      "Parsebot/1.0 (+https://parseapi.com/bot; hello@parseapi.com)"
+    ],
+    "description": "Parsebot is ParseAPI’s web crawler. It identifies website technologies and helps keep ParseAPI’s data up to date.",
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://parseapi.com/.well-known/http-message-signatures-directory"
+      }
+    ]
+  },
+  {
     "pattern": "ParselySharesBot",
     "url": "https://docs.parse.ly/",
     "instances": [
@@ -13874,6 +13915,18 @@
     ]
   },
   {
+    "pattern": "ScanMySEO\\/",
+    "url": "https://www.scanmyseo.com/cozmo-bot",
+    "instances": [
+      "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36 ScanMySEO/1.0 (+https://www.scanmyseo.com)"
+    ],
+    "addition_date": "2026/12/16",
+    "description": "Cozmo, the ScanMySEO website audit crawler; crawls a site when its owner or an authorised user requests an audit, obeys robots.txt and Crawl-delay, signs its HTTP-client requests with Web Bot Auth",
+    "tags": [
+      "seo"
+    ]
+  },
+  {
     "pattern": "Schema-Markup-Validator",
     "url": "https://validator.schema.org/",
     "instances": [
@@ -14722,6 +14775,25 @@
     "description": "Contextual advertising and semantic content analysis crawler bot",
     "tags": [
       "advertising"
+    ]
+  },
+  {
+    "pattern": "site-monitor(-scan)?\\/",
+    "addition_date": "2026/12/22",
+    "url": "https://sitesinthewoods.com/scanner",
+    "instances": [
+      "site-monitor/1.0 (+https://sitesinthewoods.com/scanner#monitor)",
+      "site-monitor-scan/1.0 (+https://sitesinthewoods.com/scanner)"
+    ],
+    "description": "Website monitor and API scanner run by Sites in the Woods",
+    "tags": [
+      "monitoring"
+    ],
+    "verification": [
+      {
+        "type": "web-bot-auth",
+        "directory": "https://sitesinthewoods.com/.well-known/http-message-signatures-directory"
+      }
     ]
   },
   {

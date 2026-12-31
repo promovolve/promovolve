@@ -5,8 +5,9 @@ name: Refresh crawler list
 # pull request, never a runtime download: one over-broad upstream pattern
 # would mark every reader a bot and silently stop billing, so a person reads
 # the added patterns before they ship. CI's BotUaMatcherSpec is the gate
-# (every upstream example matches, real browsers and webviews do not). The
-# PR does NOT auto-merge. GH #452.
+# (every upstream example matches, real browsers and webviews do not).
+# crawler-list-apply.py also pins the maintained-pattern count. The PR does
+# NOT auto-merge. GH #452.
 on:
   schedule:
     - cron: "17 0 * * 1" # Mondays 00:17 UTC
@@ -51,7 +52,9 @@ jobs:
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PIN_BRANCH: ci/crawler-list
-          PIN_FILE: modules/core/src/main/resources/fraud/crawler-user-agents.json
+          PIN_FILES: |
+            modules/core/src/main/resources/fraud/crawler-user-agents.json
+            modules/core/src/test/scala/promovolve/fraud/BotUaMatcherSpec.scala
           PIN_PR_TITLE: "chore(core): refresh the crawler-user-agents bot list"
           UPSTREAM_SHA: ${{ steps.list.outputs.sha }}
         run: |
@@ -63,4 +66,4 @@ jobs:
           scripts/pin-back-pr.sh \
             "chore(core): refresh crawler-user-agents to upstream ${UPSTREAM_SHA}" \
             "$(cat "$RUNNER_TEMP/summary.txt")" \
-            cp "$RUNNER_TEMP/crawler-user-agents.json" "$PIN_FILE"
+            python3 scripts/crawler-list-apply.py "$RUNNER_TEMP/crawler-user-agents.json"

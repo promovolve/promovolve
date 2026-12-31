@@ -41,9 +41,9 @@
 #
 # Idempotent: with nothing to pin it exits 0 without a commit.
 #
-# Other CI-owned files reuse it with PIN_BRANCH, PIN_FILE, PIN_PR_TITLE and
-# PIN_PR_BODY (crawler-list-refresh.yml). The approval and auto-merge live in
-# deploy.yml, not here, so those PRs wait for a person.
+# Other CI-owned files reuse it with PIN_BRANCH, PIN_FILE or PIN_FILES,
+# PIN_PR_TITLE and PIN_PR_BODY (crawler-list-refresh.yml). The approval and
+# auto-merge live in deploy.yml, not here, so those PRs wait for a person.
 set -euo pipefail
 
 SUBJECT="${1:?usage: pin-back-pr.sh <commit subject> <commit body> <pin-command...>}"
@@ -53,8 +53,10 @@ shift 2
 
 BRANCH="${PIN_BRANCH:-ci/pins}"
 BASE="${PIN_BASE:-main}"
-FILE="${PIN_FILE:-k8s/kustomization.yaml}"
 PR_TITLE="${PIN_PR_TITLE:-ci: pin deployed digests / banner url}"
+pin_list="${PIN_FILES:-${PIN_FILE:-k8s/kustomization.yaml}}"
+read -r -a FILES <<< "${pin_list//$'\n'/ }"
+[ "${#FILES[@]}" -ge 1 ] || { echo "missing pin files" >&2; exit 2; }
 
 cd "$(git rev-parse --show-toplevel)"
 case "$(git remote get-url --push origin)" in
@@ -76,7 +78,7 @@ for attempt in 1 2 3 4 5; do
   open_pr=$(gh pr list --head "$BRANCH" --base "$BASE" --state open --json number --jq '.[0].number // empty')
   if [ "$remote_has_branch" -eq 1 ] \
      && [ -z "$open_pr" ] \
-     && git diff --quiet "origin/$BASE" "origin/$BRANCH" -- "$FILE"; then
+     && git diff --quiet "origin/$BASE" "origin/$BRANCH" -- "${FILES[@]}"; then
     # A leftover from a PR that already squash-merged: no PR is open and the
     # file matches main byte for byte, so nothing on it is unlanded. GitHub's
     # delete-branch-on-merge did not fire for the bot's auto-merge (PR #41,
@@ -103,11 +105,11 @@ for attempt in 1 2 3 4 5; do
 
   "$@"
 
-  if git diff --quiet -- "$FILE"; then
+  if git diff --quiet -- "${FILES[@]}"; then
     echo "pins already current on $BRANCH — nothing to commit"
     pushed=1; break
   fi
-  git add "$FILE"
+  git add -- "${FILES[@]}"
   git commit -q -m "$SUBJECT" -m "$BODY"
   if git push -q origin "HEAD:refs/heads/$BRANCH"; then
     pushed=1; break

@@ -317,14 +317,22 @@ cp scripts/.env.example scripts/.env   # add one LLM API key
 scripts/run-local.sh                   # dashboard :9091, API :8080, local R2 :8787
 ```
 
-`run-local.sh` installs dependencies, then starts TimescaleDB, local R2, the core API, and the dashboard. `dev/r2-local` only runs locally: `npm run dev` is `cf dev`, using the pinned Wrangler package as its dev server. The runner also builds and uploads the banner component. Stop the foreground processes with Ctrl-C; PostgreSQL stays up (`docker compose stop postgres`).
+`run-local.sh` installs dependencies, then starts TimescaleDB, local R2,
+the core API, and the dashboard. `dev/r2-local` only runs locally: `npm
+run dev` is `cf dev`, using the pinned Wrangler package as its dev server.
+The runner also builds and uploads the banner component. Stop the foreground
+processes with Ctrl-C; PostgreSQL stays up (`docker compose stop postgres`).
 
 `R2_LOCAL_URL` may change the loopback hostname or port, for example
 `http://127.0.0.1:8788`. The all-in-one runner rejects non-loopback URLs so
 the unauthenticated development facade cannot be exposed to another host. The
 Worker also rejects requests addressed to non-loopback hosts.
 
-The Worker in `dev/r2-local` is the HTTP facade for JVM and browser uploads. `dev` passes `--persist-to .wrangler/state`, so existing objects under `dev/r2-local/.wrangler/state` stay usable. No Cloudflare credentials are required, and local data is not written to a remote bucket. See [Cloudflare's local R2 development docs](https://developers.cloudflare.com/r2/local-development/).
+The Worker in `dev/r2-local` is the HTTP facade for JVM and browser
+uploads. `dev` passes `--persist-to .wrangler/state`, so existing objects
+under `dev/r2-local/.wrangler/state` stay usable. No Cloudflare credentials
+are required, and local data is not written to a remote bucket. See
+[Cloudflare's local R2 development docs](https://developers.cloudflare.com/r2/local-development/).
 
 For separate terminals, install dependencies with `npm ci --include=dev
 --prefix dev/r2-local`, then set `R2_LOCAL_URL=http://127.0.0.1:8787`. Start

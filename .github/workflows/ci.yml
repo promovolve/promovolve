@@ -30,6 +30,8 @@ jobs:
           persist-credentials: false
       - name: Playwright Java image matches library pin
         run: python3 scripts/check-playwright-java-pin.py
+      - name: Crawler list refresh pins BotUaMatcherSpec
+        run: python3 scripts/test-crawler-list-apply.py
       - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin

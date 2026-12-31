@@ -317,31 +317,22 @@ cp scripts/.env.example scripts/.env   # add one LLM API key
 scripts/run-local.sh                   # dashboard :9091, API :8080, local R2 :8787
 ```
 
-`run-local.sh` installs the locked project dependencies (including the
-project-local Wrangler package), then starts TimescaleDB, Wrangler's
-persistent local R2 simulation, the core API, and the dashboard. It also
-builds and uploads the banner component to local R2. Stop the foreground
-processes with Ctrl-C; PostgreSQL stays up and can be stopped with `docker
-compose stop postgres`.
+`run-local.sh` installs dependencies, then starts TimescaleDB, local R2, the core API, and the dashboard. `dev/r2-local` only runs locally: `npm run dev` is `cf dev`, using the pinned Wrangler package as its dev server. The runner also builds and uploads the banner component. Stop the foreground processes with Ctrl-C; PostgreSQL stays up (`docker compose stop postgres`).
 
 `R2_LOCAL_URL` may change the loopback hostname or port, for example
 `http://127.0.0.1:8788`. The all-in-one runner rejects non-loopback URLs so
 the unauthenticated development facade cannot be exposed to another host. The
 Worker also rejects requests addressed to non-loopback hosts.
 
-Cloudflare bindings are available to Worker code through `env`; Wrangler does
-not expose its local R2 simulation as an S3-compatible endpoint. The Worker in
-`dev/r2-local` therefore provides the HTTP facade used by the JVM and browser
-uploads. Objects persist under `dev/r2-local/.wrangler/state` and do not affect
-a remote bucket. See [Cloudflare's local-development documentation](https://developers.cloudflare.com/workers/local-development/#bindings-during-local-development)
-for the local binding behavior and the opt-in `remote: true` alternative.
+The Worker in `dev/r2-local` is the HTTP facade for JVM and browser uploads. `dev` passes `--persist-to .wrangler/state`, so existing objects under `dev/r2-local/.wrangler/state` stay usable. No Cloudflare credentials are required, and local data is not written to a remote bucket. See [Cloudflare's local R2 development docs](https://developers.cloudflare.com/r2/local-development/).
 
-For separate terminals, install Wrangler with `npm ci --include=dev --prefix
-dev/r2-local`, then set `R2_LOCAL_URL=http://127.0.0.1:8787`. Start PostgreSQL
-with `docker compose up -d postgres`, the Worker with `npm --prefix
-dev/r2-local run dev -- --ip 127.0.0.1 --port 8787`, and the applications with
-`scripts/run-dev.sh` and `scripts/run-dashboard.sh`. The application scripts
-derive `CDN_BASE_URL` and `BANNER_SCRIPT_URL` from `R2_LOCAL_URL`.
+For separate terminals, install dependencies with `npm ci --include=dev
+--prefix dev/r2-local`, then set `R2_LOCAL_URL=http://127.0.0.1:8787`. Start
+PostgreSQL with `docker compose up -d postgres`, the Worker with `npm
+--prefix dev/r2-local run dev -- --ip 127.0.0.1 --port 8787`, and the
+applications with `scripts/run-dev.sh` and `scripts/run-dashboard.sh`. The
+application scripts derive `CDN_BASE_URL` and `BANNER_SCRIPT_URL` from
+`R2_LOCAL_URL`.
 
 Use `scripts/run-dev.sh --fresh` only when you intend to clear DData and
 truncate the development database. DData `remember-entities` state survives

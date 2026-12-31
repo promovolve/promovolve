@@ -4,11 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
+    "dev": "cf dev -- --persist-to .wrangler/state",
     "test": "node --test"
   },
   "devDependencies": {
-    "wrangler": "4.156.0"
+    "cf": "1.4.0",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
   },
   "engines": {
     "node": "26"

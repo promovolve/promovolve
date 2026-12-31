@@ -83,8 +83,8 @@ scripts/run-local.sh                    # dashboard :9091, API :8080, local R2 :
 
 You'll need JDK 25 and sbt, Go, Node.js 26, Docker, and one LLM API key
 (Gemini, OpenAI, or Anthropic). `run-local.sh` installs the project-local
-Wrangler dependency; a global Wrangler install, Cloudflare
-account, and R2 credentials are not needed. Details are in the
+`cf` and Wrangler dependencies; a global install, Cloudflare account, and
+R2 credentials are not needed. Details are in the
 [self-hosting guide](docs/guides/self-hosting.md).
 
 ## Documentation

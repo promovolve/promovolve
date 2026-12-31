@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the complete local stack with Wrangler's persistent R2 simulation.
+# Run the complete local stack with the local R2 simulation.
 
 set -euo pipefail
 
@@ -163,7 +163,7 @@ if [ "$db_status" != "healthy" ] && [ "$db_status" != "running" ]; then
   exit 1
 fi
 
-echo "Installing Wrangler dependencies..."
+echo "Installing local R2 dependencies..."
 npm ci --include=dev --prefix dev/r2-local --cache "$npm_cache_dir"
 
 echo "Starting local R2 simulation on $R2_LOCAL_URL..."

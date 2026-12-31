@@ -133,7 +133,7 @@ object ImageStorage {
     case _            => "bin"
   }
 
-  /** Prefer Wrangler's local R2 simulation when explicitly configured. */
+  /** Prefer the local R2 facade when R2_LOCAL_URL is set. */
   def fromEnv()(using system: ActorSystem[?]): Option[ImageStorage] =
     LocalR2ImageStorage.fromEnv().orElse(R2ImageStorage.fromEnv())
 }

@@ -112,7 +112,7 @@ object HttpBootstrap {
         )
       }
       val storageType = imageStorage match {
-        case _: promovolve.publisher.assets.LocalR2ImageStorage => "R2 (Wrangler local simulation)"
+        case _: promovolve.publisher.assets.LocalR2ImageStorage => "R2 (local)"
         case _                                                  => "R2 (Cloudflare)"
       }
 

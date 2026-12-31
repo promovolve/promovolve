@@ -8,11 +8,8 @@ import scala.concurrent.duration.*
 import scala.concurrent.{ ExecutionContext, Future }
 
 /**
- * Image storage backed by the small HTTP facade in dev/r2-local.
- *
- * Wrangler exposes an R2 binding to Worker code rather than an S3-compatible
- * endpoint. The facade translates ordinary HTTP requests into binding calls,
- * which keeps local objects in Wrangler's persistent local R2 simulation.
+ * Image storage backed by the HTTP facade in dev/r2-local.
+ * Local R2 is a Worker binding, not an S3 endpoint.
  */
 final class LocalR2ImageStorage(endpoint: String)(using system: ActorSystem[?]) extends ImageStorage {
 
